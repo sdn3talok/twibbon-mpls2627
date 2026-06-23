@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twibbon MPLS SD Negeri 3 Talok 2026/2027</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h1>MPLS 2026-2027</h1>
+            <h2>SD NEGERI 3 TALOK</h2>
+            <p class="tagline">"Semangat yaaa... 💖 Buat twibbon MPLS milikmu sekarang!"</p>
+        </header>
+
+        <!-- Work Area -->
+        <div class="app-content">
+            <!-- Left Side: Canvas Preview -->
+            <section class="preview-card glass-panel">
+                <div class="canvas-wrapper">
+                    <canvas id="twibbonCanvas" width="1024" height="1024"></canvas>
+                    <div id="canvasInstruction" class="canvas-instruction">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Unggah fotomu terlebih dahulu untuk melihat pratinjau</p>
+                    </div>
+                    <!-- Loading overlay -->
+                    <div id="canvasLoader" class="canvas-loader hidden">
+                        <div class="spinner"></div>
+                        <p>Memproses gambar...</p>
+                    </div>
+                </div>
+                <div class="helper-text">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Seret (drag) foto di dalam bingkai untuk mengatur posisinya.</span>
+                </div>
+            </section>
+
+            <!-- Right Side: Controls and Actions -->
+            <section class="control-card glass-panel">
+                <!-- Step 1: Upload Photo -->
+                <div class="control-group">
+                    <h3 class="step-title"><span class="step-number">1</span> Pilih Foto Terbaikmu</h3>
+                    <div class="upload-area" id="dropzone">
+                        <input type="file" id="fileInput" accept="image/*" class="file-input-hidden">
+                        <div class="upload-prompt" id="uploadPrompt">
+                            <i class="fa-solid fa-image-portrait upload-icon"></i>
+                            <p class="upload-main-text">Klik untuk memilih foto atau seret ke sini</p>
+                            <p class="upload-sub-text">Mendukung format PNG, JPG, atau JPEG</p>
+                        </div>
+                        <div class="uploaded-info hidden" id="uploadedInfo">
+                            <i class="fa-solid fa-circle-check success-icon"></i>
+                            <div class="info-details">
+                                <span class="filename" id="fileNameText">foto_saya.jpg</span>
+                                <span class="filesize" id="fileSizeText">2.4 MB</span>
+                            </div>
+                            <button type="button" class="btn-change-file" id="btnChangeFile" title="Ganti Foto">
+                                <i class="fa-solid fa-arrows-rotate"></i> Ganti
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Adjust Photo (Disabled until photo uploaded) -->
+                <div class="control-group disabled-group" id="adjustmentsGroup">
+                    <h3 class="step-title"><span class="step-number">2</span> Sesuaikan Ukuran & Putar</h3>
+                    
+                    <!-- Zoom Slider -->
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <label for="zoomSlider"><i class="fa-solid fa-magnifying-glass-plus"></i> Ukuran Foto (Zoom)</label>
+                            <span class="value-display" id="zoomVal">100%</span>
+                        </div>
+                        <input type="range" id="zoomSlider" min="10" max="300" value="100" class="custom-slider" disabled>
+                    </div>
+
+                    <!-- Rotation Slider -->
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <label for="rotateSlider"><i class="fa-solid fa-rotate"></i> Putar (Rotasi)</label>
+                            <span class="value-display" id="rotateVal">0°</span>
+                        </div>
+                        <input type="range" id="rotateSlider" min="-180" max="180" value="0" class="custom-slider" disabled>
+                    </div>
+
+                    <!-- Quick buttons -->
+                    <div class="quick-buttons">
+                        <button type="button" class="btn-secondary" id="btnRotateLeft" disabled title="Putar Kiri 90°">
+                            <i class="fa-solid fa-rotate-left"></i> -90°
+                        </button>
+                        <button type="button" class="btn-secondary" id="btnRotateRight" disabled title="Putar Kanan 90°">
+                            <i class="fa-solid fa-rotate-right"></i> +90°
+                        </button>
+                        <button type="button" class="btn-secondary" id="btnReset" disabled title="Kembalikan Pengaturan">
+                            <i class="fa-solid fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Actions -->
+                <div class="control-group actions-group disabled-group" id="actionsGroup">
+                    <h3 class="step-title"><span class="step-number">3</span> Unduh & Bagikan</h3>
+                    
+                    <button type="button" class="btn-primary btn-download" id="btnDownload" disabled>
+                        <i class="fa-solid fa-download"></i> Unduh Twibbon
+                    </button>
+                    
+                    <div class="share-grid">
+                        <button type="button" class="btn-share wa-share" id="btnShareWA" disabled>
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button type="button" class="btn-share ig-share" id="btnShareIG" disabled>
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Instagram sharing instructions -->
+    <div id="igModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Cara Upload ke Instagram</h3>
+                <button type="button" class="btn-close-modal" id="btnCloseModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ol class="steps-list">
+                    <li>
+                        <div class="step-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
+                        <div class="step-desc">Pastikan Anda telah mengunduh twibbon dengan menekan tombol <strong>Unduh Twibbon</strong>.</div>
+                    </li>
+                    <li>
+                        <div class="step-icon"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="step-desc">Buka aplikasi <strong>Instagram</strong> di HP Anda.</div>
+                    </li>
+                    <li>
+                        <div class="step-icon"><i class="fa-solid fa-plus-square"></i></div>
+                        <div class="step-desc">Buat <strong>Postingan Baru</strong> atau <strong>Cerita (Story)</strong> baru.</div>
+                    </li>
+                    <li>
+                        <div class="step-icon"><i class="fa-solid fa-images"></i></div>
+                        <div class="step-desc">Pilih file twibbon yang baru saja Anda unduh dari galeri.</div>
+                    </li>
+                    <li>
+                        <div class="step-icon"><i class="fa-solid fa-paper-plane"></i></div>
+                        <div class="step-desc">Tulis caption menarik (misal: <em>"Saya siap mengikuti MPLS SD Negeri 3 Talok 2026/2027! 🎒✨"</em>) lalu bagikan!</div>
+                    </li>
+                </ol>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" id="btnOpenIG">Buka Instagram</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
